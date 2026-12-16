@@ -1,28 +1,37 @@
-## 🔍 Suspected One-Way Links
+# Causal links missing their inverse
+
+Open this note in Obsidian with Dataview JavaScript enabled. Each row identifies a missing target or the field that should link back to the source.
 
 ```dataviewjs
-const pages = dv.pages('"success_criteria"').concat(dv.pages('"symptom"')).concat(dv.pages('"root_cause"'));
-let seen = {};
+const pages = dv.pages('"knowledge/curated/failure-model/success-criteria" or "knowledge/curated/failure-model/symptoms" or "knowledge/curated/failure-model/root-causes"');
+const nodes = new Map(Array.from(pages, page => [page.id, page]));
+const pairs = [
+  ["triggers", "triggered_by"],
+  ["threatens", "threatened_by"],
+  ["leads_to", "leads_from"],
+];
 
-for (let p of pages) {
-  let fromId = p.id;
-  let links = (p.caused_by || []).concat(p.triggers_symptoms || []).concat(p.triggers_root_causes || []).concat(p.threatened_by || []);
-  for (let toId of links) {
-    toId = String(toId).replace("[[", "").replace("]]", "").trim();
-    if (!seen[fromId]) seen[fromId] = new Set();
-    seen[fromId].add(toId);
-  }
+function linkedIds(page, field) {
+  return Array.from(page[field] ?? [], link => {
+    const path = link.path ?? String(link).replace(/^\[\[|\]\]$/g, "");
+    return path.split("/").pop().replace(/\.md$/, "");
+  });
 }
 
-let result = [];
-
-for (let fromId in seen) {
-  for (let toId of seen[fromId]) {
-    if (!seen[toId] || !seen[toId].has(fromId)) {
-      result.push({ Source: fromId, Target: toId, Issue: "Unidirectional" });
+const rows = [];
+for (const page of nodes.values()) {
+  for (const [forward, reverse] of pairs) {
+    for (const [field, inverse] of [[forward, reverse], [reverse, forward]]) {
+      for (const id of linkedIds(page, field)) {
+        const target = nodes.get(id);
+        if (!target) {
+          rows.push([page.id, field, id, "Missing target"]);
+        } else if (!linkedIds(target, inverse).includes(page.id)) {
+          rows.push([page.id, field, id, `Missing ${inverse}`]);
+        }
+      }
     }
   }
 }
-
-dv.table(["Source", "Target", "Issue"], result.map(row => [row.Source, row.Target, row.Issue]))
-
+dv.table(["Source", "Field", "Target", "Issue"], rows);
+```

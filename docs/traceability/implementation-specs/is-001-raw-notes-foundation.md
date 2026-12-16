@@ -114,3 +114,7 @@ Completed: 2026-07-26
 - Miro tool tests pass: 40 passed.
 - Repository validation passes for IDs, filenames, types, links, trust-zone
   restrictions, and required contracts.
+
+## Repository guidance
+
+[AGENTS.md](../../../AGENTS.md) routes knowledge queries through the retrieval profiles and directs adapter work to its scoped workflow. The Failure Model templates use placeholder IDs and empty relation lists to keep examples distinct from curated records.

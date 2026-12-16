@@ -2,6 +2,8 @@
 
 This document defines the **Markdown node specification** for Backcasting Map nodes (Success Criteria / Symptom / Root Cause) used in the `architecture-review-knowledge` repository.
 
+Examples in this specification illustrate the format. Review evidence comes from records selected by the [retrieval policy](../../policies/retrieval-policy.md).
+
 Goals:
 - Clarify the target Markdown format when converting Backcasting Maps created in Miro into node files
 - Fix the output requirements for authoring and conversion tools

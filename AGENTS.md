@@ -9,6 +9,13 @@ The canonical product direction and change rationale are under
 `docs/traceability/`. Historical ADRs explain previous decisions but are not the
 source of current operating truth.
 
+## Task entry points
+
+- For a knowledge query, select the Production, Curation, or Research profile in the [retrieval policy](policies/retrieval-policy.md) before searching. Cite supporting IDs and apply the profile's evidence labels.
+- For Failure Model facts, search the frontmatter IDs under `knowledge/curated/failure-model/{success-criteria,symptoms,root-causes}/` and follow the relevant links. For edits, use the [node contract](schemas/failure-model/node-spec.md) and [templates](schemas/failure-model/templates/). Determine the type from `type` and check causal links at both ends.
+- For Miro adapter changes, follow the [integration workflow](tooling/miro-to-failure-model/docs/WORKFLOW.md).
+- Write repository-facing durable assets in English by default.
+
 ## Primary References
 
 Read these before making structural or knowledge-lifecycle changes:

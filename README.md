@@ -7,6 +7,8 @@ It began as a Failure Model vault. The Failure Model remains an active curated
 knowledge product, while the repository now also preserves the public-safe raw
 material and provisional reasoning from which future knowledge is developed.
 
+Start with the [repository operating rules](AGENTS.md) for task-specific guidance.
+
 ## Product Model
 
 ```text
