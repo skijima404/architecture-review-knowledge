@@ -1,17 +1,12 @@
 ---
-id: rc-101
-title: [Underlying structural or process cause]
+id: "<unique-node-id>"
+title: "<Underlying structural or process cause>"
 type: root_cause
-introduced_in_phase:
-  - B
-reviewable_in_phase:
-  - D
-leads_from:
-  - "[[rc-201]]"
-triggers:
-  - "[[rf-001]]"
-leads_to:
-  - "[[rc-202]]"
+introduced_in_phase: []
+reviewable_in_phase: []
+leads_from: []
+triggers: []
+leads_to: []
 tags: [root_cause]
 ---
 

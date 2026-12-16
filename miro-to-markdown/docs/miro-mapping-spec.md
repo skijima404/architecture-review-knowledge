@@ -282,3 +282,34 @@ _warnings:
 1. **Phase representation**: How are TOGAF phases represented on the board?
 2. **Duplicate handling**: When merging edges for same-title nodes, how to handle conflicts?
 
+
+
+## Markdown generation and editing
+
+### Step 3: Fields that the Miro → Markdown converter should aim to populate
+
+- Common
+  - `id`                – Either matched with existing files or newly assigned
+  - `title`             – From Miro node label
+  - `type`              – From Miro node type (color / shape / prefix, etc.)
+  - `tags`              – At minimum, the node `type`
+- Success Criteria
+  - `threatened_by`
+- Symptom
+  - `observed_in_phase` (depending on Miro expression rules)
+  - `triggered_by`
+  - `triggers`
+  - `threatens`
+- Root Cause
+  - `introduced_in_phase` / `reviewable_in_phase` (depending on Miro expression rules)
+  - `leads_from`
+  - `triggers`
+  - `leads_to`
+
+### Step 4: Fields/sections to be edited by humans + GenAI after Markdown generation
+
+- Body content
+  - `## Description`
+  - `## Rationale` / `## Context` / `## Impact` / `## Severity` / `## Preventive Measures`, etc.
+- Evaluation / status fields (to be added when needed)
+  - e.g., `status`, `severity`, `last_reviewed_at`, `approved_by`, etc.

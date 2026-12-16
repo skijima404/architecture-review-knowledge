@@ -1,15 +1,11 @@
 ---
-id: rf-001
-title: [Observed failure or risk]
+id: "<unique-node-id>"
+title: "<Observed failure or risk>"
 type: symptom
-observed_in_phase:
-  - E
-triggered_by:
-  - "[[rc-101]]"
-triggers:
-  - "[[rf-999]]"
-threatens:
-  - "[[sc-001]]"
+observed_in_phase: []
+triggered_by: []
+triggers: []
+threatens: []
 tags: [symptom]
 ---
 

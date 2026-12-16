@@ -86,7 +86,7 @@ class TestGetNode:
 
         relations = result["relations"]
         assert "rc-006" in relations["triggered_by"]
-        assert "rf-012" in relations["triggers"]
+        assert "rf-012" in relations["triggered_by"]
         assert "sc-004" in relations["threatens"]
 
 

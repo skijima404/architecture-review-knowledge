@@ -1,14 +1,6 @@
-# Backcasting Map Node Specification (Markdown v0)
+# Backcasting Map Node Specification
 
-This document defines the **Markdown node specification** for Backcasting Map nodes (Success Criteria / Symptom / Root Cause) used in the `architecture-review-knowledge` repository.
-
-Goals:
-- Clarify the target Markdown format when converting Backcasting Maps created in Miro into node files
-- Fix the output requirements for automation tools (Miro → Markdown / LangChain chains, etc.)
-- Separate the responsibilities between what is generated automatically and what is edited/augmented by humans + GenAI
-- **Align Markdown frontmatter relationship names with the GraphDB edge labels** to reduce cognitive overhead
-
----
+The examples below illustrate the node format. Current records live in the three node directories listed in the [repository guide](../AGENTS.md).
 
 ## 1. Node Types
 
@@ -230,49 +222,3 @@ Cutover procedures become unrealistic, leading to infeasible cutover or failure 
 ## Preventive Measures
 TBD
 ```
-
----
-
-## 6. Division of Responsibilities: Auto-generation (Step 3) vs Human + GenAI Editing (Step 4)
-
-### 6.1 Step 3: Fields that the Miro → Markdown converter should aim to populate
-
-- Common
-  - `id`                – Either matched with existing files or newly assigned
-  - `title`             – From Miro node label
-  - `type`              – From Miro node type (color / shape / prefix, etc.)
-  - `tags`              – At minimum, the node `type`
-- Success Criteria
-  - `threatened_by`
-- Symptom
-  - `observed_in_phase` (depending on Miro expression rules)
-  - `triggered_by`
-  - `triggers`
-  - `threatens`
-- Root Cause
-  - `introduced_in_phase` / `reviewable_in_phase` (depending on Miro expression rules)
-  - `leads_from`
-  - `triggers`
-  - `leads_to`
-
-### 6.2 Step 4: Fields/sections to be edited by humans + GenAI after Markdown generation
-
-- Body content
-  - `## Description`
-  - `## Rationale` / `## Context` / `## Impact` / `## Severity` / `## Preventive Measures`, etc.
-- Evaluation / status fields (to be added when needed)
-  - e.g., `status`, `severity`, `last_reviewed_at`, `approved_by`, etc.
-
----
-
-## 7. Notes for Future Extensions
-
-- Assuming import into a GraphDB or a GenAI memory structure, the relationship fields in frontmatter can be mapped directly to edges
-- Any LangChain-based conversion pipeline should treat this frontmatter specification as its success criteria
-- The relationship field names in this spec (`triggers`, `triggered_by`, `threatens`, `threatened_by`, `leads_to`) are intentionally aligned with the causal edge labels defined for Graph representations to minimize cognitive load and rename overhead.
-
----
-
-## 8. Miro Board Expression Rules
-
-See **[miro-board-rules.md](./miro-board-rules.md)** for detailed rules on how to represent Backcasting Map elements in Miro.

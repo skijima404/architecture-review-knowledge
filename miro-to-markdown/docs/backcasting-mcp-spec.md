@@ -7,7 +7,7 @@ The MCP server is responsible for:
 
 - Reading and writing **Backcasting nodes** (Markdown files) in the `architecture-review-knowledge` repository.
 - Providing **templates** for new nodes.
-- Returning **causal chains** from Root Cause (RC) to Success Criteria (SC), using the Backcasting relationships defined in `backcasting-map-spec.md`.
+- Returning **causal chains** from Root Cause (RC) to Success Criteria (SC), using the Backcasting relationships defined in [node specification](../../docs/backcasting-map-spec.md).
 
 Miro access (via Miro MCP or REST API) is explicitly **out of scope** for this spec.  
 This spec only covers the *local* Backcasting MCP.

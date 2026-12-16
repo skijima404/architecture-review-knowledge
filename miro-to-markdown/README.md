@@ -200,6 +200,6 @@ python -m pytest tests/test_miro_matcher.py -v
 
 ## Documentation
 
-- [Markdown Node Specification](docs/backcasting-map-spec.md)
+- [Markdown Node Specification](../docs/backcasting-map-spec.md)
 - [Miro Board Rules](docs/miro-board-rules.md)
 - [MCP Server Specification](docs/backcasting-mcp-spec.md)

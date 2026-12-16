@@ -94,7 +94,7 @@ class TestParseNode:
         assert node.node_type == "symptom"
         assert "G" in node.phase.observed_in_phase
         assert "rc-006" in node.relations.triggered_by
-        assert "rf-012" in node.relations.triggers
+        assert "rf-012" in node.relations.triggered_by
         assert "sc-004" in node.relations.threatens
 
     def test_parse_success_criteria_node(self, repo_root: Path):

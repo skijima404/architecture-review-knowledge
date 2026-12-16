@@ -67,7 +67,7 @@ We will know this is true when:
   - Map sticky-note color / tags / position to:
     - `type: success_criteria | symptom | root_cause`
     - `observed_in_phase`, `introduced_in_phase` (where feasible).
-  - Emit Markdown that conforms to `backcasting-map-spec.md`.
+  - Emit Markdown that conforms to [node specification](../../docs/backcasting-map-spec.md).
 
 - **Developer-facing documentation**:
   - `docs/backcasting-mcp-spec.md` as the source of truth for the MCP interface.
