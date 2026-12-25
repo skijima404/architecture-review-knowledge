@@ -1,5 +1,7 @@
 # Architecture Review Knowledge
 
+知見を記録したい方やスキルを作りたい方は、[参加ガイド](CONTRIBUTING.md)から始めてください。[開発の記録例](traceability/README.md)で、目的から検証までの流れを確認できます。
+
 This repository manages the lifecycle of reusable Architecture Review
 Knowledge.
 
@@ -39,7 +41,9 @@ knowledge/
 schemas/           # Canonical, tool-independent knowledge contracts
 policies/          # Retrieval, promotion, and information-handling rules
 tooling/           # Replaceable adapters and authoring tools
-docs/traceability/ # Current product direction and implementation rationale
+docs/traceability/ # 知識のライフサイクルを支える方針と仕様
+traceability/      # 開発の目的、作業の流れ、要件、実装仕様
+skills/            # 執筆や開発に使う作業手順
 docs/adr/          # Historical architecture decisions
 generated/         # Generated exports; not canonical knowledge
 legacy/            # Retired implementations and historical operational assets
@@ -93,6 +97,8 @@ Start with:
 - `policies/retrieval-policy.md`
 
 ## Validation
+
+Windows（PowerShell）では [環境別の手順](00_meta/portable-development.md)を参照してください。MR前の共通検証は初回準備後に `npm.cmd run check:local` で実行できます。
 
 ```bash
 python3 scripts/validate_repository.py

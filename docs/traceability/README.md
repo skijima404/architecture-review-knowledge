@@ -1,7 +1,6 @@
 # Traceability Space
 
-This directory is the source of current truth for the product direction,
-value streams, and implementation framing of Architecture Review Knowledge.
+ここでは知識のライフサイクルを支える方針と仕様を管理します。スキルやハーネスの開発、今後の実装変更については[開発の記録手順](../../traceability/README.md)を参照してください。
 
 It preserves why the repository exists, why its trust zones are structured as
 they are, and which implementation choices are current. It is separate from the

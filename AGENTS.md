@@ -1,24 +1,34 @@
-# Repository Operating Rules
+# リポジトリの運用規則
 
-## Product Boundary
+## リポジトリの対象範囲
 
-This repository manages the lifecycle of reusable Architecture Review Knowledge.
-The Failure Model is one curated knowledge product within that lifecycle.
+このリポジトリでは、アーキテクチャレビューで再利用できる知識のライフサイクルを管理する。失敗モデル（Failure Model）は、その中で管理する承認済み知識の一つである。
 
-The canonical product direction and change rationale are under
-`docs/traceability/`. Historical ADRs explain previous decisions but are not the
-source of current operating truth.
+知識管理の基準とその根拠は `docs/traceability/` にある。過去のADRは当時の判断を知るために参照し、現行の運用基準としては扱わない。
 
-## Task entry points
+<a id="task-entry-points"></a>
 
-- For a knowledge query, select the Production, Curation, or Research profile in the [retrieval policy](policies/retrieval-policy.md) before searching. Cite supporting IDs and apply the profile's evidence labels.
-- For Failure Model facts, search the frontmatter IDs under `knowledge/curated/failure-model/{success-criteria,symptoms,root-causes}/` and follow the relevant links. For edits, use the [node contract](schemas/failure-model/node-spec.md) and [templates](schemas/failure-model/templates/). Determine the type from `type` and check causal links at both ends.
-- For Miro adapter changes, follow the [integration workflow](tooling/miro-to-failure-model/docs/WORKFLOW.md).
-- Write repository-facing durable assets in English by default.
+## 作業別の規則
 
-## Primary References
+依頼の目的に応じて、次のように進める。
 
-Read these before making structural or knowledge-lifecycle changes:
+- **知識を作成・編集・参照する場合**は、以下の知識管理規則に従う。既存のスキルやツールを使うだけなら、ハーネス開発規則の参照も開発記録の作成も不要。
+- **作業を支える仕組みを作成・変更する場合**に限り、着手前に[ハーネス開発規則](00_meta/harness-development.md)を読み、従う。対象はスキル、ハーネス、検証ツール、アダプター、エージェントの作業規則、変更追跡の仕組み。
+- 一つの依頼に両方が含まれる場合は、仕組みを変更する部分だけに開発規則を適用する。
+
+### 共通の規則
+
+- 新規ブランチは[命名規則](00_meta/branch-naming-policy.md)に従う。既存の名前は維持する。
+- リポジトリに継続して残す文書などの成果物は、別途指定がない限り英語で作成する。
+
+### 知識の検索と編集
+
+- 知識を検索する前に、[検索方針](policies/retrieval-policy.md)に従い、本番レビュー（Production）、知識の整理（Curation）、調査（Research）のいずれかを選ぶ。回答には根拠となるIDを示し、選んだ用途に応じて証拠の区分を明記する。
+- 失敗モデルの事実を確認するときは、`knowledge/curated/failure-model/{success-criteria,symptoms,root-causes}/` 配下の各ファイルの冒頭メタデータからIDを検索し、関連リンクをたどる。編集時は[ノード仕様](schemas/failure-model/node-spec.md)と[ひな形](schemas/failure-model/templates/)を使う。ノードの種類は `type` で判断し、因果関係のリンクは両端で確認する。
+
+## 主要な参照資料
+
+リポジトリの構造や知識のライフサイクルを変更する前に、以下の資料を読む。
 
 1. `docs/traceability/README.md`
 2. `docs/traceability/registry.md`
@@ -31,41 +41,24 @@ Read these before making structural or knowledge-lifecycle changes:
 9. `schemas/raw-note-template.md`
 10. `schemas/failure-model/node-spec.md`
 
-## Trust Zones
+## 知識の信頼区分
 
-- `knowledge/raw-notes/`: unverified material; prohibited in Production Review.
-- `knowledge/candidates/`: structured but unapproved knowledge; prohibited in
-  Production Review.
-- `knowledge/curated/`: approved knowledge products and the only default source
-  for Production Review.
-- `knowledge/sources/`: evidence metadata and source anchors; use for
-  verification, not as an automatic review conclusion.
+- `knowledge/raw-notes/` は未検証のメモを置く。本番レビューでの使用は禁止する。
+- `knowledge/candidates/` は構造化済みで未承認の知識を置く。本番レビューでの使用は禁止する。
+- `knowledge/curated/` は承認済みの知識を置く。本番レビューで標準の参照先にできるのはこの区分だけである。
+- `knowledge/sources/` は証拠のメタデータと出典の参照箇所を記録する。根拠の検証に使い、内容をそのままレビューの結論にしない。
 
-Never treat repository membership as permission for Production Review use.
-Apply `policies/retrieval-policy.md`.
+リポジトリに収録されているだけで本番レビューに使えると判断しない。必ず `policies/retrieval-policy.md` を適用する。
 
-## Raw Notes
+## 未検証メモ（Raw Note）
 
-- Preserve observations, practitioner reasoning, hypotheses, and open questions.
-- Do not silently rewrite a Raw Note when later evidence changes its meaning.
-  Append a `Corrections` entry.
-- Do not store customer-identifying, confidential, personal, or restricted
-  information.
-- Use a stable Raw Note ID and the template in `schemas/raw-note-template.md`.
+- 観察した事実、実務者の推論、仮説、未解決の問いを残す。
+- 後から得た証拠によってメモの意味が変わる場合は、元の記述を残し、訂正欄（`Corrections`）に追記する。
+- 顧客を特定できる情報、機密情報、個人情報、取り扱いが制限された情報は保存しない。
+- `schemas/raw-note-template.md` のひな形を使い、変更しない固定IDを割り当てる。
 
-## Tooling Boundary
+## 変更時の規則
 
-Tooling is an adapter around repository contracts. It must not define the
-canonical knowledge schema inside its own implementation directory.
-
-RAG and MCP are not part of the current product baseline. Introduce either only
-through a new traceability decision and implementation specification.
-
-## Change Rules
-
-- Preserve stable IDs and causal relations during moves.
-- Update traceability assets for structurally important changes.
-- Keep generated exports under `generated/` and historical implementations under
-  `legacy/`.
-- Validate IDs, metadata, links, retrieval-zone boundaries, and relevant tests
-  before completing a change.
+- ファイルを移動しても固定IDと因果関係を維持する。
+- 構造上重要な変更を行うときは、変更の目的や根拠を追跡できるように関連文書を更新する。
+- 変更を完了する前に、ID、メタデータ、リンク、検索対象の信頼区分を検証し、関連テストを実行する。

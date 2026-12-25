@@ -1,0 +1,19 @@
+{
+  "name": "architecture-review-knowledge",
+  "version": "1.0.0",
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:docs": "node scripts/traceability/check-docs.mjs",
+    "test": "node --test \"tests/traceability/*.test.mjs\"",
+    "check:knowledge": "node scripts/check-knowledge.mjs",
+    "check:local": "npm run check:docs && npm test && npm run check:knowledge",
+    "registry": "node scripts/traceability/update-registry.mjs",
+    "impact": "node scripts/traceability/impact.mjs"
+  }
+}
